@@ -1,1 +1,1 @@
-{"name": "Pop Pop's Fireside", "short_name": "Pop", "start_url": ".", "display": "standalone", "background_color": "#3d1620", "theme_color": "#3d1620", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]}
+{"name": "Pop Pop's Blue Sky", "short_name": "Pop Pop", "start_url": ".", "display": "standalone", "background_color": "#2b7a99", "theme_color": "#2b7a99", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]}

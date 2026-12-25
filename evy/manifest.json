@@ -1,1 +1,1 @@
-{"name": "EVY.exe", "short_name": "EVY.exe", "start_url": ".", "display": "standalone", "background_color": "#6f5bd6", "theme_color": "#6f5bd6", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]}
+{"name": "EVY's Duck Pond", "short_name": "Evy", "start_url": ".", "display": "standalone", "background_color": "#7b63d6", "theme_color": "#7b63d6", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]}

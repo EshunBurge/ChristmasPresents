@@ -1,1 +1,1 @@
-{"name": "Dad's Snow Cabin Arcade", "short_name": "Dad's", "start_url": ".", "display": "standalone", "background_color": "#0b1030", "theme_color": "#0b1030", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]}
+{"name": "Dad's Comic City Arcade", "short_name": "Dad", "start_url": ".", "display": "standalone", "background_color": "#101a47", "theme_color": "#101a47", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]}

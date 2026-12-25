@@ -1,6 +1,6 @@
 # Christmas Presents 
 
-These are four pixel-style winter websites I made for my family, each filled with our photos.
+These are four pixel-style websites I made for my family, each filled with our photos.
 
 - [Mom's Blossom Garden](https://eshunburge.github.io/ChristmasPresents/mom/)
 - [Captain Dad's City](https://eshunburge.github.io/ChristmasPresents/dad/)

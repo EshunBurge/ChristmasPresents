@@ -1,4 +1,4 @@
-// Edit the letter and sign-off here
+// Edit the letter, sign-off and "open when" notes here
 const SITE={
  "title": "Pop Pop's Blue Sky",
  "tag": "pull up a chair and stay a while",
@@ -10,9 +10,9 @@ const SITE={
  "sign": "With all my love, Eshun ❤️",
  "colors": {
   "bg": "#2b7a99",
-  "bg2": "#a9dce8",
-  "a": "#ffd24d",
-  "b": "#bfe0a8"
+  "bg2": "#bfe6ee",
+  "a": "#2b7a99",
+  "b": "#ffe14d"
  },
  "games": [
   [
@@ -32,6 +32,18 @@ const SITE={
    "🎴",
    "Match",
    "Matching Cards"
+  ],
+  [
+   "guess",
+   "🔍",
+   "Guess",
+   "Pixel Guess"
+  ],
+  [
+   "paint",
+   "🎨",
+   "Paint",
+   "Paint by Number"
   ]
  ],
  "id": "poppop",
@@ -218,5 +230,43 @@ const SITE={
    "....kyk....",
    ".....k....."
   ]
- }
+ },
+ "paper": "#eefaff",
+ "ink": "#2b7a99",
+ "paint": [
+  "...kkk........",
+  "..kNNNkkkk....",
+  ".kNNNNnnnnk...",
+  "kNNNNnnnnnnk..",
+  "kNNNnnnnknnk..",
+  "kNNNnnnnntttk.",
+  ".kNNnnnnnttkkk",
+  "..kNknnnntttkk",
+  "...kkrrrrrrkk.",
+  "...knnnttnnk..",
+  ".kknnnttttnnk.",
+  "kNknnnttttnnk.",
+  "kNNnnntttnnnk.",
+  ".kNnnnnNnnnnk.",
+  "..kNNNNkNNNNk.",
+  "...kkkk.kkkk.."
+ ],
+ "notes": [
+  [
+   "you miss me",
+   "I miss you too, Pop Pop. Here is one of us to hold on to."
+  ],
+  [
+   "you need a smile",
+   "Look at this one. I hope it works."
+  ],
+  [
+   "you had a long day",
+   "You can stop now. Sit down, rest, and remember I love you."
+  ],
+  [
+   "it's Christmas again",
+   "Merry Christmas, Pop Pop! I'm glad you came back."
+  ]
+ ]
 };

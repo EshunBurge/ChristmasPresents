@@ -1,1 +1,30 @@
-{"name": "Pop Pop's Blue Sky", "short_name": "Pop Pop", "start_url": ".", "display": "standalone", "background_color": "#2b7a99", "theme_color": "#2b7a99", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]}
+{
+ "name": "Pop Pop's Blue Sky",
+ "short_name": "Pop Pop",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#bfe6ee",
+ "theme_color": "#2b7a99",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./",
+ "scope": "./",
+ "orientation": "portrait",
+ "description": "A Christmas present from Eshun"
+}

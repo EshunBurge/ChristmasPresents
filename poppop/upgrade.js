@@ -4,12 +4,12 @@ const F={mom:{words:['bloom','✿','love you','pretty!'],wave:'sine',notes:[659,
  dad:{words:['POW!','ZAP!','BAM!','WHOOSH!'],wave:'square',notes:[392,523,784],hello:'Tap the city!'},
  evy:{words:['quack!','QUACK','hehe','sisters!'],wave:'triangle',notes:[523,440,659],hello:'Tap the pond!'},
  poppop:{words:['woof!','arf!','hi!','love you'],wave:'sine',notes:[330,440,554],hello:'Tap the sky!'}}[SITE.id];
-const HELP={swap:['Make the picture whole again.','Tap one piece, then another, to swap them.','Stuck? Tap Peek.'],slide:['Slide the pieces into place.','Tap a piece beside the empty space.','Stuck? Tap Peek.'],
+const HELP={guess:['Who, what, where?','Look at the blurry pixels.','Tap the matching photo.'],paint:['Pick a color.','Tap or drag over its number.'],notes:['Tap the envelope that fits today.'],swap:['Make the picture whole again.','Tap one piece, then another, to swap them.','Stuck? Tap Peek.'],slide:['Slide the pieces into place.','Tap a piece beside the empty space.','Stuck? Tap Peek.'],
  memory:['Find the matching photos.','Tap two cards. Remember where they are!'],garden:['Grow hidden photos.','Tap a pot 3 times.','Tap a bloom to see it big.'],
  catcher:['Tap Play.','Slide your finger to move the sled.','Catch 25 points, skip the rocks.'],scratch:['Rub the snow with your finger.','A photo is hiding underneath!'],
  stickers:['Tap a sticker to add it.','Drag it where you like.','Tap Save it to keep the picture.'],globe:['Tap the globe or the button.','Each shake shows a memory.'],
  booth:['Tap Start, then Allow the camera.','Smile for 3 photos.','Pick a frame color and Save.']};
-const BLURB={swap:'Put a photo back together',slide:'Slide the pieces into place',memory:'Find the pairs',garden:'Water pots, grow photos',catcher:'Catch snow, win a photo',scratch:'Find the hidden photo',stickers:'Decorate our pictures',globe:'Shake up a memory',booth:'Take pictures right now',album:'See every photo'};
+const BLURB={guess:'Name the pixel photo',paint:'Color the pixel art',notes:'Open when you need it',swap:'Put a photo back together',slide:'Slide the pieces into place',memory:'Find the pairs',garden:'Water pots, grow photos',catcher:'Catch snow, win a photo',scratch:'Find the hidden photo',stickers:'Decorate our pictures',globe:'Shake up a memory',booth:'Take pictures right now',album:'See every photo'};
 
 /* sound */
 let ac,on=store.get('sound')!='off';
@@ -19,12 +19,6 @@ addEventListener('click',e=>{if(e.target.closest('button,.tile,.card,.pot'))beep
 const mute=el('button',{id:'mute','aria-label':'sound on or off',onclick:()=>{on=!on;store.set('sound',on?'on':'off');mute.textContent=on?'🔊':'🔇'}},on?'🔊':'🔇');
 document.body.append(mute,el('div',{id:'scan'}));
 
-/* patterned wallpaper from each person's sprite */
-const tile=el('canvas',{width:120,height:120}),tx=tile.getContext('2d');tx.globalAlpha=.13;
-stamp(tx,SITE.deco[0],8,10,3);stamp(tx,SITE.deco[1%SITE.deco.length],66,68,3);
-document.body.style.backgroundImage=`url(${tile.toDataURL()}),linear-gradient(180deg,var(--bg),var(--bg2))`;
-document.body.style.backgroundAttachment='scroll,fixed';
-
 function spray(x,y,n){for(let i=0;i<n;i++){const s=sprite(SITE.deco[i%SITE.deco.length],3);s.className='burst';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--x',(R(260)-130)+'px');s.style.setProperty('--y',(R(260)-160)+'px');document.body.append(s);setTimeout(()=>s.remove(),1200)}}
 function pop(x,y,t){const w=el('div',{class:'word'},t);w.style.left=Math.max(60,Math.min(innerWidth-60,x))+'px';w.style.top=y+'px';document.body.append(w);setTimeout(()=>w.remove(),900)}
 
@@ -33,7 +27,7 @@ const sc=$('#scene');sc.onclick=e=>{pop(e.clientX,e.clientY,F.words[R(F.words.le
 sc.after(el('p',{class:'sub hint'},'👆 '+F.hello));
 
 /* big menu on the home page */
-const items=SITE.games.map((g,i)=>['g'+i,g[0],g[1],g[3]]).concat([['booth','booth','📸','Photobooth'],['album','album','📷','Our Album']]);
+const items=SITE.games.map((g,i)=>['g'+i,g[0],g[1],g[3]]).concat([['booth','booth','📸','Photobooth'],['notes','notes','💌','Open When'],['album','album','📷','Our Album']]);
 const done=new Set((store.get('done')||'').split(',').filter(Boolean)),total=SITE.games.length;
 const bar=el('div',{class:'meter'},el('i')),stat=el('div',{class:'msg'}),reward=el('img',{class:'photo',alt:'reward photo',hidden:''}),tiles={};
 const menu=el('div',{class:'menu'});
@@ -54,7 +48,7 @@ items.forEach(([id,kind])=>{const p=pages[id].p,h=HELP[kind];if(h)p.querySelecto
  p.querySelector('h1').before(el('button',{class:'back',onclick:()=>go('home')},'◀ Menu'));
  if(kind=='album')p.querySelector('h1').after(el('p',{class:'sub'},'Tap a photo, then swipe for more'));
  const m=p.querySelector('.msg');let last='';
- if(m)new MutationObserver(()=>{const t=m.textContent;if(t!=last&&/put us back|Solved in|All found|whole garden bloomed|Prize unlocked|strip is ready/.test(t))celebrate(id);last=t}).observe(m,{childList:true,characterData:true,subtree:true});
+ if(m)new MutationObserver(()=>{const t=m.textContent;if(t!=last&&/put us back|Solved in|All found|whole garden bloomed|You guessed it|Masterpiece|Prize unlocked|strip is ready/.test(t))celebrate(id);last=t}).observe(m,{childList:true,characterData:true,subtree:true});
  if(kind=='scratch'){const c=p.querySelector('canvas');let won=false;c.addEventListener('pointerup',()=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0,k=0;for(let i=3;i<d.length;i+=64){k++;if(!d[i])n++}if(n/k>.45&&!won){won=true;celebrate(id)}});p.querySelector('.row button').addEventListener('click',()=>won=false)}
  if(kind=='stickers')[...p.querySelectorAll('button')].find(b=>b.textContent=='Save it').addEventListener('click',()=>celebrate(id));
  if(kind=='globe'){let n=0;const shook=()=>{if(++n==5)celebrate(id)};p.querySelector('.globe').addEventListener('click',shook);p.querySelector('.row button').addEventListener('click',shook);p.querySelector('.how').append(el('li',{},'Shake 5 times to win!'))}

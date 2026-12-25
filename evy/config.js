@@ -1,4 +1,4 @@
-// Edit the letter and sign-off here
+// Edit the letter, sign-off and "open when" notes here
 const SITE={
  "title": "EVY's Duck Pond",
  "tag": "loading sister memories… 100%",
@@ -8,10 +8,10 @@ const SITE={
  "letter": "Merry Christmas, Evy! Welcome to our duck pond. Scratch off the snow, decorate our pictures, and use the photobooth when we're together.",
  "sign": "Love, your sister Eshun 🎀",
  "colors": {
-  "bg": "#7b63d6",
-  "bg2": "#ffc2df",
-  "a": "#ff8fc7",
-  "b": "#d6f7a8"
+  "bg": "#8a45d8",
+  "bg2": "#fdfaf3",
+  "a": "#c9a6ff",
+  "b": "#ffe9a0"
  },
  "games": [
   [
@@ -31,6 +31,18 @@ const SITE={
    "🧩",
    "Puzzle",
    "Fix the File"
+  ],
+  [
+   "guess",
+   "🔍",
+   "Guess",
+   "Pixel Guess"
+  ],
+  [
+   "paint",
+   "🎨",
+   "Paint",
+   "Paint by Number"
   ]
  ],
  "id": "evy",
@@ -259,5 +271,41 @@ const SITE={
    "....kyk....",
    ".....k....."
   ]
- }
+ },
+ "paper": "#fbf5ff",
+ "ink": "#8a45d8",
+ "paint": [
+  "......MMMM......",
+  ".....MMMMMM.....",
+  "....MMmmmmMMM...",
+  "...MMmmmmmkMyM..",
+  "..MMMmmmmmmyyyM.",
+  ".MMMMMmmmmmyyMM.",
+  "MMmMMMMmmmmMMM..",
+  "MMmmMMMmmmmmMM..",
+  "MMmmmmmmmMmmMM..",
+  "MMmmMmmmMmmmMM..",
+  ".MMmmMMMmmmMM...",
+  "..MMmmmmmmMM....",
+  "...MMMMMMMM.....",
+  "....MMMMMM......"
+ ],
+ "notes": [
+  [
+   "you miss me",
+   "I miss you too, Evy. Here is one of us to hold on to."
+  ],
+  [
+   "you need a smile",
+   "Look at this one. I hope it works."
+  ],
+  [
+   "you had a long day",
+   "You can stop now. Sit down, rest, and remember I love you."
+  ],
+  [
+   "it's Christmas again",
+   "Merry Christmas, Evy! I'm glad you came back."
+  ]
+ ]
 };

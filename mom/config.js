@@ -1,4 +1,4 @@
-// Edit the letter and sign-off here
+// Edit the letter, sign-off and "open when" notes here
 const SITE={
  "title": "Mom's Blossom Garden",
  "tag": "a place where our memories bloom",
@@ -8,9 +8,9 @@ const SITE={
  "letter": "Merry Christmas, Mom! I grew you a little garden that never freezes. Water the flowers, solve the puzzles, and come back whenever you want to see us.",
  "sign": "Love, Eshun 💗",
  "colors": {
-  "bg": "#2f7f7a",
-  "bg2": "#8fd3cc",
-  "a": "#ff9ebb",
+  "bg": "#d6456f",
+  "bg2": "#7cc3bb",
+  "a": "#d6456f",
   "b": "#c5efe6"
  },
  "games": [
@@ -31,6 +31,18 @@ const SITE={
    "💞",
    "Match",
    "Memory Match"
+  ],
+  [
+   "guess",
+   "🔍",
+   "Guess",
+   "Pixel Guess"
+  ],
+  [
+   "paint",
+   "🎨",
+   "Paint",
+   "Paint by Number"
   ]
  ],
  "id": "mom",
@@ -199,5 +211,36 @@ const SITE={
    "....kyk....",
    ".....k....."
   ]
- }
+ },
+ "paper": "#fff3f5",
+ "ink": "#d6456f",
+ "paint": [
+  "...ddd...",
+  "..dpppd..",
+  ".dplllpd.",
+  "dppldlppd",
+  "dpldydlpd",
+  "dppldlppd",
+  ".dplllpd.",
+  "..dpppd..",
+  "...ddd..."
+ ],
+ "notes": [
+  [
+   "you miss me",
+   "I miss you too, Mom. Here is one of us to hold on to."
+  ],
+  [
+   "you need a smile",
+   "Look at this one. I hope it works."
+  ],
+  [
+   "you had a long day",
+   "You can stop now. Sit down, rest, and remember I love you."
+  ],
+  [
+   "it's Christmas again",
+   "Merry Christmas, Mom! I'm glad you came back."
+  ]
+ ]
 };

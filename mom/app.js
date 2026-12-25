@@ -1,3 +1,4 @@
+/*v4*/
 const $=(s,e=document)=>e.querySelector(s);
 const el=(t,a={},...k)=>{const n=document.createElement(t);for(const i in a)i.startsWith('on')?n[i]=a[i]:n.setAttribute(i,a[i]);n.append(...k);return n};
 const R=n=>Math.random()*n|0, shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -6,13 +7,17 @@ const P=PHOTOS.map(p=>({...p,u:'photos/'+p.f}));
 let bag=[];const pick=()=>{if(!bag.length)bag=shuf([...P]);return bag.pop()};
 const src=(p)=>p.u;
 
-/* seasons: follows the calendar, can be changed by tapping */
-const SEASONS={winter:['#ffffff','#cfe8ff'],spring:['#ffb7d0','#ffe0ea'],summer:['#fff38a','#ffd23f'],autumn:['#ff9f45','#c9572b']};
+/* seasons: visibly change the picture, the sky and what falls */
+const SEASONS={winter:{c:['#ffffff','#cfe8ff'],s:['.x.x.','xxxxx','.xxx.','xxxxx','.x.x.'],tint:'transparent'},spring:{c:['#ff9ebb','#ffd3df'],s:['.xx..','xxxx.','.xxxx','..xx.'],tint:'rgba(255,150,190,.25)'},
+ summer:{c:['#fff38a','#ffd23f'],s:['..x..','.xxx.','xxxxx','.xxx.','..x..'],tint:'rgba(255,200,40,.22)'},autumn:{c:['#f08a2e','#c9472b'],s:['...x.','.xxxx','xxxx.','xxx..','x....'],tint:'rgba(190,80,10,.35)'}};
 const NAMES=Object.keys(SEASONS);
-let season=store.get('season')||NAMES[Math.floor(((new Date().getMonth()+1)%12)/3)];
+let season=store.get('season')||NAMES[Math.floor(((new Date().getMonth()+1)%12)/3)];if(!SEASONS[season])season='winter';
 const fx=el('canvas',{id:'fx'}),fc=fx.getContext('2d');let flakes=[];
-function sizeFx(){fx.width=innerWidth/3;fx.height=innerHeight/3;fx.style.width='100%';fx.style.height='100%';fx.style.imageRendering='pixelated';flakes=Array.from({length:45},()=>({x:R(fx.width),y:R(fx.height),s:1+R(2),v:.15+Math.random()*.4,c:R(2),t:R(99)}))}
-function fall(){fc.clearRect(0,0,fx.width,fx.height);for(const f of flakes){f.t+=.02;f.y+=season=='summer'?-f.v/2:f.v;f.x+=Math.sin(f.t)*.3;if(f.y>fx.height)f.y=-3;if(f.y<-3)f.y=fx.height;fc.fillStyle=SEASONS[season][f.c];fc.fillRect(f.x|0,f.y|0,f.s,f.s)}requestAnimationFrame(fall)}
+function sizeFx(){fx.width=Math.ceil(innerWidth/2);fx.height=Math.ceil(innerHeight/2);flakes=Array.from({length:34},()=>({x:R(fx.width),y:R(fx.height),s:R(5)?1:2,v:.25+Math.random()*.5,c:R(2),t:R(99)}))}
+function fall(){fc.clearRect(0,0,fx.width,fx.height);const S=SEASONS[season],up=season=='summer';for(const f of flakes){f.t+=.02;f.y+=up?-f.v/2:f.v;f.x+=Math.sin(f.t)*.4;if(f.y>fx.height)f.y=-8;if(f.y<-8)f.y=fx.height;fc.fillStyle=S.c[f.c];fc.globalAlpha=up?.5+.5*Math.sin(f.t*4):.95;S.s.forEach((r,j)=>[...r].forEach((p,i)=>{if(p=='x')fc.fillRect((f.x|0)+i*f.s,(f.y|0)+j*f.s,f.s,f.s)}))}fc.globalAlpha=1;requestAnimationFrame(fall)}
+function setSeason(n){season=n;store.set('season',n);document.documentElement.style.setProperty('--tint',SEASONS[n].tint);const h=$('#scene');if(h)h.src=`hero_${n}.png`;scrollTo({top:0,behavior:'smooth'})}
+document.documentElement.style.setProperty('--tint',SEASONS[season].tint);
+async function saveFile(blob,name){const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}const u=URL.createObjectURL(blob),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 
 /* lightbox with swipe */
 let li=0,sx=0;
@@ -29,6 +34,21 @@ function tileStyle(t,i,n,u){t.style.backgroundImage=`url("${u}")`;t.style.backgr
 function square(u,cb){const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=el('canvas');c.width=c.height=900;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)*.3,s,s,0,0,900,900);cb(c.toDataURL('image/jpeg',.85))};im.src=u}
 
 const GAMES={
+guess(title){const c=el('canvas',{class:'game pix',width:300,height:300}),x=c.getContext('2d'),g=el('div',{class:'grid two'}),m=el('div',{class:'msg'});let ans,im,px,over,round=0;
+ function draw(){const s=Math.min(im.width,im.height),t=el('canvas',{width:px,height:px});t.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)*.3,s,s,0,0,px,px);x.imageSmoothingEnabled=false;x.drawImage(t,0,0,300,300)}
+ function start(){const me=++round;over=false;px=7;const set=shuf([...P]).slice(0,4);ans=set[R(set.length)];g.innerHTML='';m.textContent='Which photo is this?';im=new Image();im.onload=()=>{if(me==round)draw()};im.src=src(ans);
+  set.forEach(p=>{const i=el('img',{src:src(p),alt:'choice'});i.onclick=()=>{if(over||!im.complete)return;if(p===ans){over=true;px=300;draw();i.classList.add('right');m.textContent='💛 You guessed it!'}else{i.classList.add('wrong');px=Math.min(40,px*2);draw();m.textContent='Not that one. The picture got sharper!'}};g.append(i)})}
+ start();return win(title,c,m,g,el('div',{class:'row'},el('button',{onclick:start},'New mystery')))},
+paint(title){const A=SITE.paint,h=A.length,w=A[0].length,cols=[...new Set(A.join('').replace(/\./g,''))],c=el('canvas',{class:'game pix',width:w*30,height:h*30}),x=c.getContext('2d'),tray=el('div',{class:'row'}),m=el('div',{class:'msg'});let done,cur,down=false;
+ function cell(i,j){const k=A[j][i];x.fillStyle=k=='.'?SITE.paper:done[j][i]?PAL[k]:'#fff';x.fillRect(i*30,j*30,30,30);x.strokeStyle='#bbb';x.strokeRect(i*30+.5,j*30+.5,29,29);if(k!='.'&&!done[j][i]){const n=cols.indexOf(k);x.fillStyle=n==cur?'#000':'#999';x.font=(n==cur?'bold ':'')+'16px monospace';x.textAlign='center';x.fillText(n+1,i*30+15,j*30+21)}}
+ const all=()=>A.forEach((r,j)=>[...r].forEach((_,i)=>cell(i,j)));
+ function at(e){const r=c.getBoundingClientRect(),i=Math.floor((e.clientX-r.left)/r.width*w),j=Math.floor((e.clientY-r.top)/r.height*h);if(j<0||j>=h||i<0||i>=w||A[j][i]!=cols[cur]||done[j][i])return;done[j][i]=1;cell(i,j);const left=A.reduce((s,r,y)=>s+[...r].filter((k,x)=>k!='.'&&!done[y][x]).length,0);if(!left)m.textContent='🎨 Masterpiece!';else{const mine=A.some((r,y)=>[...r].some((k,x)=>k==cols[cur]&&!done[y][x]));if(!mine){cur=cols.findIndex((q,n)=>A.some((r,y)=>[...r].some((k,x)=>k==q&&!done[y][x])));pickc(cur)}m.textContent=`${left} squares to go`}}
+ function pickc(n){cur=n;[...tray.children].forEach((b,i)=>b.classList.toggle('on',i==n));all()}
+ cols.forEach((k,n)=>{const b=el('button',{class:'swatch',onclick:()=>pickc(n)},String(n+1));b.style.background=PAL[k];tray.append(b)});
+ c.onpointerdown=e=>{down=true;at(e)};c.onpointermove=e=>{if(down)at(e)};c.onpointerup=c.onpointercancel=c.onpointerleave=()=>down=false;
+ function start(){done=A.map(r=>Array(r.length).fill(0));m.textContent='Pick a color, then paint its number';pickc(0)}
+ start();return win(title,c,tray,m,el('div',{class:'row'},el('button',{onclick:start},'Start over'),el('button',{onclick:()=>c.toBlob(b=>saveFile(b,'my-art.png'))},'Save art')))},
+
 swap(title){let n=SITE.big?2:3,order,sel,u,done;const b=el('div',{class:'board'}),m=el('div',{class:'msg'}),peek=el('img',{class:'photo',alt:'the finished picture',hidden:''});
  function draw(){b.innerHTML='';b.style.gridTemplateColumns=`repeat(${n},1fr)`;order.forEach((v,i)=>{const t=el('div',{class:'tile'+(sel===i?' sel':''),onclick:()=>tap(i)});tileStyle(t,v,n,u);b.append(t)})}
  function tap(i){if(done)return;if(sel==null){sel=i}else{[order[sel],order[i]]=[order[i],order[sel]];sel=null}done=order.every((v,k)=>v==k);b.classList.toggle('solved',done);m.textContent=done?'✨ You put us back together! ✨':'Tap two pieces to swap them';draw()}
@@ -52,9 +72,9 @@ catcher(title){const c=el('canvas',{class:'game',width:300,height:360}),x=c.getC
  function frame(){if(!on)return;if(!c.offsetParent){on=false;m.textContent='Paused. Press play to restart';return}t++;x.fillStyle='#141c4a';x.fillRect(0,0,300,360);x.fillStyle='#fff';x.fillRect(0,348,300,12);x.font='26px serif';x.textAlign='center';
   if(t%34==0)items.push({x:20+R(260),y:0,k:R(5)==0?'🪨':(R(4)==0?'🎁':'❄️')});
   items=items.filter(i=>{i.y+=2+score/12;x.fillText(i.k,i.x,i.y);if(i.y>310&&i.y<345&&Math.abs(i.x-px)<32){if(i.k=='🪨')miss++;else score+=i.k=='🎁'?3:1;return false}return i.y<380});
-  x.font='36px serif';x.fillText('🛷',px,338);x.font='18px monospace';x.fillStyle='#fff';x.textAlign='left';x.fillText(`score ${score}   ${'❤'.repeat(Math.max(0,3-miss))}`,10,22);
+  x.font='36px serif';SITE.scene=='city'?stamp(x,SITE.deco[0],px-20,300,2):x.fillText('🛷',px,338);x.font='18px monospace';x.fillStyle='#fff';x.textAlign='left';x.fillText(`score ${score}   ${'❤'.repeat(Math.max(0,3-miss))}`,10,22);
   if(miss>=3||score>=25){on=false;const best=Math.max(score,+store.get('best')||0);store.set('best',best);m.textContent=score>=25?'🏆 Prize unlocked!':`Game over. Best: ${best}`;if(score>=25){prize.src=src(pick());prize.hidden=false}return}requestAnimationFrame(frame)}
- x.fillStyle='#fff';x.font='16px monospace';x.textAlign='center';x.fillText('Drag to move the sled',150,170);x.fillText('Catch snow, dodge rocks',150,195);
+ x.fillStyle='#fff';x.font='16px monospace';x.textAlign='center';x.fillText(SITE.scene=='city'?'Drag to fly the hero':'Drag to move the sled',150,170);x.fillText('Catch snow, dodge rocks',150,195);
  return win(title,c,m,el('div',{class:'row'},el('button',{onclick:()=>{const run=on;on=true;items=[];score=miss=t=0;prize.hidden=true;m.textContent='Reach 25 points to win a photo';if(!run)requestAnimationFrame(frame)}},'▶ Play')),prize)},
 scratch(title){const img=el('img',{alt:'hidden photo'}),c=el('canvas'),s=el('div',{class:'stage'},img,c),m=el('div',{class:'msg'});let down=false;
  function cover(){c.width=img.clientWidth||300;c.height=img.clientHeight||300;const x=c.getContext('2d');x.globalCompositeOperation='source-over';for(let y=0;y<c.height;y+=12)for(let i=0;i<c.width;i+=12){x.fillStyle=['#cfe8ff','#e9f4ff','#b9d6f7'][R(3)];x.fillRect(i,y,12,12)}m.textContent='Scratch off the snow with your finger'}
@@ -76,23 +96,10 @@ globe(title){const img=el('img',{alt:'photo in the snow globe'}),c=el('canvas',{
 };
 
 /* sprites */
-const PAL={"k": "#241a2e", "w": "#ffffff", "p": "#ff8fb1", "d": "#d6456f", "l": "#ffd3df", "y": "#ffe14d", "o": "#f0a030", "b": "#8fc6f5", "B": "#3f78d8", "g": "#c9f08a", "G": "#5caf6c", "v": "#c9a6ff", "V": "#8a45d8", "m": "#f1c6f4", "M": "#cc4bd0", "n": "#c98a4b", "N": "#7a4b2b", "t": "#eec48f", "r": "#e23b3b", "R": "#9e1f2f", "u": "#2447b8", "a": "#ffe9a0"};
+const PAL={"k": "#241a2e", "w": "#ffffff", "p": "#ff8fb1", "d": "#d6456f", "l": "#ffd3df", "y": "#ffe14d", "o": "#f0a030", "b": "#8fc6f5", "B": "#3f78d8", "g": "#c9f08a", "G": "#5caf6c", "v": "#c9a6ff", "V": "#8a45d8", "m": "#f1c6f4", "M": "#cc4bd0", "n": "#c98a4b", "N": "#7a4b2b", "t": "#eec48f", "r": "#e23b3b", "R": "#9e1f2f", "u": "#2447b8", "a": "#ffe9a0", "h": "#b9b9c4", "s": "#f2c49b", "S": "#d99c72", "e": "#3fbf6f", "E": "#1f7a4a", "q": "#ffc93c", "x": "#5a2e22", "Z": "#8a4b34"};
 function stamp(x,s,a,b,k=1){s.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!='.'){x.fillStyle=PAL[c];x.fillRect(a+i*k,b+j*k,k,k)}}))}
 function sprite(s,k=4){const c=el('canvas',{width:s[0].length*k,height:s.length*k});stamp(c.getContext('2d'),s,0,0,k);return c}
-/* a little living world for each person */
-function scene(c){const x=c.getContext('2d');c.width=120;c.height=76;let t=0;const r=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
- const A=SITE.art,bob=(n,h=2)=>Math.round(Math.sin(t/22+n)*h),ground=(c1,c2)=>{const w=season=='winter';r(0,64,120,12,w?'#fff':c1);for(let i=0;i<120;i+=7)r(i,66+i%5,2,1,w?'#cfe8ff':c2)};
- const draw={
- blossom(){r(0,0,120,76,'#7cc3bb');for(let i=0;i<24;i++)r(i*41%120,i*23%60,1,1,'#dff5f0');ground('#5caf6c','#c9f08a');const br=(a,b,c2,d,w)=>{for(let i=0;i<=40;i++)r(Math.round(a+(c2-a)*i/40),Math.round(b+(d-b)*i/40),w,w,'#241a2e')};br(58,66,60,34,6);br(60,40,22,20,3);br(62,36,100,14,3);br(60,46,104,42,2);br(58,50,18,44,2);br(60,34,56,6,2);
-  [[14,12],[28,18],[44,22],[50,2],[66,20],[80,12],[96,6],[100,36],[84,38],[10,40],[28,38],[52,30]].forEach(([a,b],i)=>stamp(x,A.blossom,a,b+bob(i,1)));},
- city(){r(0,0,120,76,'#16245c');for(let i=0;i<40;i++)if((t/14+i|0)%8)r(i*37%120,i*19%44,1,1,'#fff');stamp(x,A.moon,100,6);stamp(x,A.burst,16,6+bob(1));stamp(x,A.star,60,4+bob(3));
-  let a=0;[[14,34,'#e23b3b'],[18,22,'#2447b8'],[12,44,'#9e1f2f'],[20,30,'#e23b3b'],[14,48,'#2447b8'],[16,26,'#9e1f2f'],[12,38,'#2447b8'],[14,42,'#e23b3b']].forEach(([w,y,col],i)=>{r(a,y,w-1,76-y,col);for(let p=a+2;p<a+w-3;p+=4)for(let q=y+3;q<62;q+=6)r(p,q,2,3,(p*q+(t/60|0))%5?'#ffe14d':'#241a2e');a+=w});ground('#2b2140','#ffe14d');},
- pond(){r(0,0,120,76,'#d9c8ff');stamp(x,A.cloud,8,6);stamp(x,A.cloud,84,14);r(0,40,120,36,'#8fc6f5');for(let i=0;i<30;i++)r((i*29+t/6)%120|0,44+i*7%30,5,1,'#cfe8ff');
-  A.ducks.forEach((d,i)=>stamp(x,d,((i*27+t/(5+i%2))%140|0)-16,30+(i%2)*22+bob(i*2,1)));ground('#c9f08a','#5caf6c');r(0,64,120,2,'#5caf6c')},
- sky(){r(0,0,120,76,'#bfe6ee');stamp(x,A.cloud,(t/9%150|0)-20,8);stamp(x,A.cloud,(t/14%150|0)-25,26);const kx=66+bob(0,5),ky=8+bob(2,3);for(let i=0;i<=40;i++)r(Math.round(36+(kx-31)*i/40),Math.round(56+(ky-45)*i/40+Math.sin(i/6)*2),1,1,'#7a4b2b');stamp(x,A.kite,kx,ky);ground('#5caf6c','#c9f08a');stamp(x,A.pup,24,50)}
- }[SITE.scene];
- (function loop(){if(c.offsetParent||!t)if(t%3==0)draw();t++;requestAnimationFrame(loop)})()}
-
+function scene(c){}
 /* photobooth: three shots into a framed strip */
 function booth(){const v=el('video',{playsinline:'',muted:'',class:'photo'}),count=el('div',{class:'count'}),flash=el('div',{class:'flash'}),stage=el('div',{class:'stage cam'},v,count,flash),m=el('div',{class:'msg'}),out=el('img',{class:'photo strip',alt:'your photobooth strip',hidden:''});
  let stream,busy=false,shots=[],frame=0,blob;const FR=[['#ff8fb1','#fff3f5'],['#2447b8','#ffe14d'],['#8a45d8','#e9ddff'],['#2b2140','#ffffff']];
@@ -107,7 +114,7 @@ function booth(){const v=el('video',{playsinline:'',muted:'',class:'photo'}),cou
  async function run(){if(busy)return;busy=true;if(await open()){shots=[];out.hidden=true;for(let i=0;i<3;i++){for(let n=3;n;n--){m.textContent=`Photo ${i+1} of 3`;count.textContent=n;await wait(800)}count.textContent='';if(!v.videoWidth||!v.offsetParent)break;flash.classList.add('on');shots.push(grab(v,v.videoWidth,v.videoHeight,true));await wait(200);flash.classList.remove('on')}stop();if(shots.length){render();m.textContent='Your strip is ready ✨'}}count.textContent='';busy=false}
  const file=el('input',{type:'file',accept:'image/*',multiple:'',hidden:''});
  file.onchange=async()=>{const fs=[...file.files].slice(0,3);if(!fs.length)return;shots=[];for(const f of fs){const im=new Image();im.src=URL.createObjectURL(f);await im.decode();shots.push(grab(im,im.width,im.height));URL.revokeObjectURL(im.src)}render();m.textContent='Your strip is ready ✨';file.value=''};
- async function save(){if(!blob){m.textContent='Take some photos first';return}const f=new File([blob],'photobooth.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}el('a',{href:URL.createObjectURL(blob),download:'photobooth.jpg'}).click()}
+ function save(){if(!blob){m.textContent='Take some photos first';return}saveFile(blob,'photobooth.jpg')}
  addEventListener('pagehide',stop);
  return{stop,node:win('photobooth.exe',stage,m,el('div',{class:'row'},el('button',{onclick:run},'📸 Start'),el('button',{onclick:()=>file.click()},'Add photos'),el('button',{onclick:()=>{frame=(frame+1)%FR.length;render();m.textContent='Frame color '+(frame+1)}},'Frame'),el('button',{onclick:save},'Save')),file,out)}}
 
@@ -117,9 +124,9 @@ for(const[k,v]of Object.entries(SITE.colors))document.documentElement.style.setP
 const main=$('main'),pages={},nav=el('nav');
 function page(id,icon,label,...k){const p=el('div',{class:'page'},...k),b=el('button',{onclick:()=>go(id)},el('i',{},icon),label);pages[id]={p,b,k};main.append(p);nav.append(b);return p}
 let cur;function go(id){if(cur=='booth'&&id!='booth'&&window.boothStop)boothStop();cur=id;for(const k in pages){pages[k].p.classList.toggle('on',k==id);pages[k].b.classList.toggle('on',k==id)}scrollTo(0,0)}
-const sc=el('canvas',{id:'scene','aria-label':SITE.title});
+const sc=el('img',{id:'scene',alt:SITE.title,src:`hero_${season}.png`});
 const day=Math.floor(Date.now()/864e5),today=P[day%P.length];
-const sbtn=el('button',{onclick:()=>{season=NAMES[(NAMES.indexOf(season)+1)%4];store.set('season',season);sbtn.textContent='Season: '+season}},'Season: '+season);
+const sbtn=el('button',{onclick:()=>{setSeason(NAMES[(NAMES.indexOf(season)+1)%4]);sbtn.textContent='Season: '+season}},'Season: '+season);
 document.body.append(fx,nav,light);
 page('home','🏠','Home',el('h1',{},SITE.title),el('p',{class:'sub'},SITE.tag),sc,
  win('letter.txt',el('p',{},SITE.letter),el('p',{},el('br'),SITE.sign)),
@@ -129,6 +136,7 @@ page('home','🏠','Home',el('h1',{},SITE.title),el('p',{class:'sub'},SITE.tag),
 extras();
 SITE.games.forEach(([g,icon,label,title],i)=>page('g'+i,icon,label,el('h1',{},title),GAMES[g](label)));
 const grid=el('div',{class:'grid'});P.forEach((p,i)=>grid.append(el('img',{src:src(p),loading:'lazy',alt:'photo '+(i+1),onclick:()=>show(i)})));
+page('notes','💌','Notes',el('h1',{},'Open When'));
 const bo=booth();window.boothStop=bo.stop;page('booth','📸','Booth',el('h1',{},'Photobooth'),bo.node);
 page('album','📷','Album',el('h1',{},'Our Album'),win(P.length+' photos of us',grid));
 sizeFx();addEventListener('resize',sizeFx);fall();scene(sc);go('home');

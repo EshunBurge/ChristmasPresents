@@ -1,6 +1,6 @@
-// Edit the letter and sign-off here
+// Edit the letter, sign-off and "open when" notes here
 const SITE={
- "title": "Dad's Comic City Arcade",
+ "title": "Captain Dad's City",
  "tag": "insert coin ❄ press start",
  "icon": "⭐",
  "scene": "city",
@@ -8,17 +8,17 @@ const SITE={
  "letter": "Merry Christmas, Dad! Welcome to your own city arcade. Beat the games, win photos, and see if you can top your high score.",
  "sign": "Love, Eshun",
  "colors": {
-  "bg": "#101a47",
-  "bg2": "#2a3f99",
-  "a": "#ff5a52",
+  "bg": "#1b2a6b",
+  "bg2": "#1b2a6b",
+  "a": "#2447b8",
   "b": "#ffe14d"
  },
  "games": [
   [
    "catcher",
-   "🛷",
-   "Sled",
-   "Snow Catcher"
+   "🦸",
+   "Flight",
+   "Star Flight"
   ],
   [
    "slide",
@@ -31,6 +31,18 @@ const SITE={
    "🕹️",
    "Match",
    "Memory Match"
+  ],
+  [
+   "guess",
+   "🔍",
+   "Guess",
+   "Pixel Guess"
+  ],
+  [
+   "paint",
+   "🎨",
+   "Paint",
+   "Paint by Number"
   ]
  ],
  "id": "dad",
@@ -39,17 +51,27 @@ const SITE={
  "booth": "Dad + Me",
  "deco": [
   [
-   ".....y.....",
-   ".y...y...y.",
-   "..y.yyy.y..",
-   "...yyayy...",
-   "..yyaaayy..",
-   "yyyaawaayyy",
-   "..yyaaayy..",
-   "...yyayy...",
-   "..y.yyy.y..",
-   ".y...y...y.",
-   ".....y....."
+   "......kkkkkk......",
+   ".....khhhhhhk.....",
+   "....khhhhhhhhk....",
+   "....khsssssshk....",
+   "....ksskssksSk....",
+   "....ksssssssSk....",
+   "....ksskkkksSk....",
+   "...kkksssssskkk...",
+   "..kqqeeesseeeqqk..",
+   ".kqqeeeeeeeeeeqqk.",
+   "kqqseeeeqqeeeesqqk",
+   "kqqseeeqqqqeeesqqk",
+   "kqqsEeeeqqeeeEsqqk",
+   "kqqskEeeeeeeEksqqk",
+   "kqqkkqqqqqqqqkkqqk",
+   "kqqkkeeeEEeeekkqqk",
+   "kqk.keeekkeeek.kqk",
+   ".k..keeekkeeek..k.",
+   "....kqqqkkqqqk....",
+   "...kqqqqkkqqqqk...",
+   "....kkkk..kkkk...."
   ],
   [
    "...y...",
@@ -211,5 +233,48 @@ const SITE={
    "....kyk....",
    ".....k....."
   ]
- }
+ },
+ "paper": "#f1f4ff",
+ "ink": "#2447b8",
+ "paint": [
+  "......kkkkkk......",
+  ".....khhhhhhk.....",
+  "....khhhhhhhhk....",
+  "....khsssssshk....",
+  "....ksskssksSk....",
+  "....ksssssssSk....",
+  "....ksskkkksSk....",
+  "...kkksssssskkk...",
+  "..kqqeeesseeeqqk..",
+  ".kqqeeeeeeeeeeqqk.",
+  "kqqseeeeqqeeeesqqk",
+  "kqqseeeqqqqeeesqqk",
+  "kqqsEeeeqqeeeEsqqk",
+  "kqqskEeeeeeeEksqqk",
+  "kqqkkqqqqqqqqkkqqk",
+  "kqqkkeeeEEeeekkqqk",
+  "kqk.keeekkeeek.kqk",
+  ".k..keeekkeeek..k.",
+  "....kqqqkkqqqk....",
+  "...kqqqqkkqqqqk...",
+  "....kkkk..kkkk...."
+ ],
+ "notes": [
+  [
+   "you miss me",
+   "I miss you too, Dad. Here is one of us to hold on to."
+  ],
+  [
+   "you need a smile",
+   "Look at this one. I hope it works."
+  ],
+  [
+   "you had a long day",
+   "You can stop now. Sit down, rest, and remember I love you."
+  ],
+  [
+   "it's Christmas again",
+   "Merry Christmas, Dad! I'm glad you came back."
+  ]
+ ]
 };

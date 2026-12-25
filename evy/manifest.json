@@ -1,1 +1,30 @@
-{"name": "EVY's Duck Pond", "short_name": "Evy", "start_url": ".", "display": "standalone", "background_color": "#7b63d6", "theme_color": "#7b63d6", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]}
+{
+ "name": "EVY's Duck Pond",
+ "short_name": "Evy",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#fdfaf3",
+ "theme_color": "#8a45d8",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./",
+ "scope": "./",
+ "orientation": "portrait",
+ "description": "A Christmas present from Eshun"
+}

@@ -1,8 +1,13 @@
-These are four websites that I made my family members for christmas presents.
+# Christmas Presents 
 
-- https://eshunburge.github.io/ChristmasPresents/mom/index.html
-- https://eshunburge.github.io/ChristmasPresents/dad/index.html
-- https://eshunburge.github.io/ChristmasPresents/evy/index.html
-- https://eshunburge.github.io/ChristmasPresents/poppop/index.html
+These are four pixel-style winter websites I made for my family, each filled with our photos.
 
-I made each one into a bookmark. 
+- [Mom's Blossom Garden](https://eshunburge.github.io/ChristmasPresents/mom/)
+- [Captain Dad's City](https://eshunburge.github.io/ChristmasPresents/dad/)
+- [Evy's Duck Pond](https://eshunburge.github.io/ChristmasPresents/evy/)
+- [Pop Pop's Blue Sky](https://eshunburge.github.io/ChristmasPresents/poppop/)
+
+I turned each one into a printable bookmarks with a QR code.
+
+Happy Christmas!
+Love, Eshun

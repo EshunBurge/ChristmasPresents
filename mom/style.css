@@ -96,17 +96,37 @@ h1{animation:glow 2.6s ease-in-out infinite}
 .reel img{border:5px solid #fff;border-bottom-width:16px;width:110px;height:122px;rotate:-3deg}.reel img:nth-child(even){rotate:3deg}
 
 /*v4*/
-body{background:linear-gradient(var(--tint),var(--tint)),url(wall.png) !important;background-attachment:scroll,scroll !important}
-#fx{width:100%;height:100%;image-rendering:pixelated}
-#scene{height:auto;image-rendering:pixelated;aspect-ratio:48/34}
-.pix{image-rendering:pixelated;background:#fff}
-.win{border-radius:0;background:var(--card)}
-.win .bar{color:#fff;background:var(--a);border-bottom:3px solid var(--ink)}
-.win .pad{background:repeating-linear-gradient(90deg,var(--a) 0 8px,transparent 8px 16px) top/100% 6px no-repeat,var(--card);padding-top:16px}
-main>.page>h1,.sub,.what{background:var(--ink);color:#fff;border:3px solid #fff;padding:8px;text-shadow:3px 3px 0 var(--a);box-shadow:4px 4px 0 rgba(0,0,0,.3)}
-.sub{font-size:.9em;text-shadow:none;margin:8px 0 14px}.hint{margin:-10px 0 14px}
-.grid.two{grid-template-columns:1fr 1fr;margin-top:10px}.grid img.right{outline:6px solid #3fbf6f;outline-offset:-6px}.grid img.wrong{opacity:.25}
-.swatch{width:48px;padding:0;color:#fff;text-shadow:1px 1px 0 #000,-1px -1px 0 #000}.swatch.on{outline:4px solid var(--ink);outline-offset:3px}
-nav button{font-size:14px;max-width:150px}
-.env{display:block;width:100%;margin:10px 0;text-align:left;background:var(--b)}
-.note{border:3px dashed var(--ink);padding:10px;margin-bottom:10px;background:#fff}
+
+:root{--line:2px solid var(--ink)}
+body{--ink:#2b2440;background:var(--page) !important;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+body::before{content:'';position:fixed;inset:0;background:var(--tint);pointer-events:none;z-index:-1}
+#fx{opacity:.55}#scan,.reel,.hint,.hidewrap,.what,.win .bar{display:none !important}
+main{padding-left:18px;padding-right:18px}
+h1,main>.page>h1{background:none;border:0;box-shadow:none;animation:none;color:var(--head-ink);text-shadow:none;font-size:clamp(28px,8vw,38px);padding:0;margin:18px 0 6px}
+.sub,main .page>.sub{background:none;border:0;box-shadow:none;color:var(--head-ink);opacity:.75;font-size:.85em;padding:0;margin:0 0 18px}
+#scene{border:var(--line);border-radius:14px;box-shadow:none;margin-bottom:20px}
+.win{border:var(--line);border-radius:14px;box-shadow:0 4px 0 rgba(30,20,50,.12);overflow:hidden;margin-bottom:18px}
+.win .pad{background:var(--card);padding:16px}
+button{border:var(--line);border-radius:10px;box-shadow:0 3px 0 var(--ink);font-weight:400}
+button:active{transform:translateY(3px);box-shadow:none}
+.menu{gap:12px}
+.menu button{background:var(--card);border:var(--line);border-radius:14px;box-shadow:0 4px 0 rgba(30,20,50,.18);padding:16px 8px;gap:8px}
+.menu b{line-height:0}.menu small{opacity:.65}
+.menu .done::after{border-radius:50%}
+.board,.stage,canvas.game,.grid img,.grid video,.card,.pot,.photo{border-radius:8px}
+.photo,.grid img,.card,.pot,.stage,canvas.game{border-width:2px}
+.how{list-style:none;background:none;border:0;padding:0;margin:0 0 16px;text-align:center;color:var(--head-ink);opacity:.8;font-size:.85em}
+.back{background:var(--card);box-shadow:none}
+nav{background:var(--card);border-top:var(--line);gap:10px;padding-left:18px;padding-right:18px}
+nav button{box-shadow:none;border:0;background:none;font-size:13px}nav button.on{background:var(--b);border:var(--line)}
+nav i{display:flex;justify-content:center;margin-bottom:4px}
+#mute{box-shadow:none;border-radius:50%;width:40px;font-size:16px}
+.meter{border:var(--line);border-radius:9px;overflow:hidden;height:14px}
+.grid.two img.right{outline-width:5px}
+.env{background:var(--card);margin:8px 0;box-shadow:0 3px 0 rgba(30,20,50,.18)}
+.note{border:1px dashed var(--ink);border-radius:10px}
+#gift{background:var(--page) !important;color:var(--head-ink)}
+#gift h1{color:var(--head-ink)}
+#gift .box{border-radius:20px;padding:30px;line-height:0;animation:float 2.4s ease-in-out infinite;box-shadow:0 6px 0 rgba(30,20,50,.2)}
+@keyframes float{50%{transform:translateY(-8px)}}
+main{padding-top:calc(46px + env(safe-area-inset-top)) !important}

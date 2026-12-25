@@ -40,7 +40,7 @@ progress();
 
 /* how-to on each page, and a next button after winning */
 const order=items.map(i=>i[0]);
-function celebrate(id){jingle();spray(innerWidth/2,innerHeight/2,26);pop(innerWidth/2,innerHeight/3,'YOU DID IT!');
+function celebrate(id){jingle();spray(innerWidth/2,innerHeight/2,10);pop(innerWidth/2,innerHeight/3,'YOU DID IT!');
  if(id[0]!='g')return;done.add(id);store.set('done',[...done].join(','));progress();
  const p=pages[id].p;if(p.querySelector('.next'))return;const nx=items[(order.indexOf(id)+1)%items.length];
  const b=el('button',{class:'next',onclick:()=>{b.remove();go(nx[0])}},'Next: '+nx[3]+' ▶');p.querySelector('.win .pad').append(el('div',{class:'row'},b))}

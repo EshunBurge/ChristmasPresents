@@ -13,3 +13,24 @@ if(!standalone){let ev;const tip=el('p',{class:'msg'});
  pages.home.p.append(win('install.app',el('p',{},'Keep this on your home screen. It works without internet too.'),el('div',{class:'row'},b),tip))}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 })();
+
+/* calm look: page colors and matching pixel icons */
+(()=>{
+const T={mom:['#f7e9e7','#7d2e4e'],dad:['#202a52','#fdf3d8'],evy:['#efe8f8','#4d2f80'],poppop:['#e3f0f2','#1f5468']}[SITE.id];
+const root=document.documentElement.style;root.setProperty('--page',T[0]);root.setProperty('--head-ink',T[1]);
+document.querySelector('meta[name=theme-color]').content=T[0];
+const I={garden:['..xx..','xxxxxx','.xxxx.','..xx..','..x...','.xxx..'],swap:['xxx.xx','xxx.xx','......','xx.xxx','xx.xxx'],slide:['xx.xx','xx.xx','.....','xx...','xx...'],
+memory:['xxxx...','xxxx...','xx.xxxx','xx.xxxx','...xxxx'],catcher:['...x...','..xxx..','xxxxxxx','.xxxxx.','..x.x..','.x...x.'],scratch:['x.x.x','.xxx.','xxxxx','.xxx.','x.x.x'],
+stickers:['xx...xx','xxx.xxx','xxxxxxx','xxx.xxx','xx...xx'],globe:['.xxxx.','xx..xx','x....x','xx..xx','.xxxx.','xxxxxx'],guess:['.xxx..','x...x.','x...x.','.xxx..','....x.','.....x'],
+paint:['....xx','...xx.','..xx..','.xx...','xx....','x.....'],booth:['..xx...','xxxxxxx','xx...xx','x..x..x','xx...xx','xxxxxxx'],notes:['xxxxxxx','xx...xx','x.x.x.x','x..x..x','x.....x','xxxxxxx'],
+album:['xxxxxxx','x....xx','x.....x','x..x..x','x.xxx.x','xxxxxxx'],home:['...x...','..xxx..','.xxxxx.','xxxxxxx','.xx.xx.','.xx.xx.'],gift:['.xx.xx.','..xxx..','xxx.xxx','.......','xxx.xxx','xxx.xxx','xxx.xxx']};
+function icon(k,px){const s=I[k],c=document.createElement('canvas');c.width=s[0].length*px;c.height=s.length*px;const x=c.getContext('2d');x.fillStyle=SITE.ink;s.forEach((r,j)=>[...r].forEach((p,i)=>{if(p=='x')x.fillRect(i*px,j*px,px,px)}));return c}
+const kinds=SITE.games.map(g=>g[0]).concat(['booth','notes','album']);
+document.querySelectorAll('.menu button b').forEach((b,i)=>b.replaceChildren(icon(kinds[i],5)));
+[['home','home'],['booth','booth'],['album','album']].forEach(([id,k])=>pages[id].b.querySelector('i').replaceChildren(icon(k,3)));
+const box=document.querySelector('#gift .box');if(box)box.replaceChildren(icon('gift',14));
+/* fewer things on the home page */
+for(const w of [...pages.home.p.querySelectorAll('.win')]){const t=w.querySelector('.bar').textContent;if(/hide_and_seek|cover/.test(t))w.remove()}
+document.querySelectorAll('.hide').forEach(n=>n.parentNode.remove());
+const how=document.querySelectorAll('.how');how.forEach(o=>[...o.children].slice(1,-1).forEach(n=>n.remove()));
+})();

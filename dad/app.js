@@ -15,7 +15,7 @@ let season=store.get('season')||NAMES[Math.floor(((new Date().getMonth()+1)%12)/
 const fx=el('canvas',{id:'fx'}),fc=fx.getContext('2d');let flakes=[];
 function sizeFx(){fx.width=Math.ceil(innerWidth/2);fx.height=Math.ceil(innerHeight/2);flakes=Array.from({length:16},()=>({x:R(fx.width),y:R(fx.height),s:R(5)?1:2,v:.25+Math.random()*.5,c:R(2),t:R(99)}))}
 function fall(){fc.clearRect(0,0,fx.width,fx.height);const S=SEASONS[season],up=season=='summer';for(const f of flakes){f.t+=.02;f.y+=up?-f.v/2:f.v;f.x+=Math.sin(f.t)*.4;if(f.y>fx.height)f.y=-8;if(f.y<-8)f.y=fx.height;fc.fillStyle=S.c[f.c];fc.globalAlpha=up?.5+.5*Math.sin(f.t*4):.95;S.s.forEach((r,j)=>[...r].forEach((p,i)=>{if(p=='x')fc.fillRect((f.x|0)+i*f.s,(f.y|0)+j*f.s,f.s,f.s)}))}fc.globalAlpha=1;requestAnimationFrame(fall)}
-function setSeason(n){season=n;store.set('season',n);document.documentElement.style.setProperty('--tint',SEASONS[n].tint);const h=$('#scene');if(h)h.src=`hero_${n}.png`;scrollTo({top:0,behavior:'smooth'})}
+function setSeason(n){season=n;store.set('season',n);document.documentElement.style.setProperty('--tint',SEASONS[n].tint);const h=$('#scene');if(h)h.src=`hero_${n}.png`;dispatchEvent(new Event('season'));scrollTo({top:0,behavior:'smooth'})}
 document.documentElement.style.setProperty('--tint',SEASONS[season].tint);
 async function saveFile(blob,name){const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}const u=URL.createObjectURL(blob),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 

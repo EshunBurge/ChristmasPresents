@@ -16,8 +16,18 @@ let ac,on=store.get('sound')!='off';
 function beep(f,d=.09,at=0){if(!on)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=F.wave;o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const jingle=()=>F.notes.concat(F.notes[2]*1.5).forEach((n,i)=>beep(n,.18,i*.12));
 addEventListener('click',e=>{if(e.target.closest('button,.tile,.card,.pot'))beep(F.notes[0],.06)},true);
-const mute=el('button',{id:'mute','aria-label':'sound on or off',onclick:()=>{on=!on;store.set('sound',on?'on':'off');mute.textContent=on?'🔊':'🔇'}},on?'🔊':'🔇');
-document.body.append(mute,el('div',{id:'scan'}));
+/* music: an <audio> element keeps playing even when an iPhone's ringer switch is off */
+try{navigator.audioSession.type='playback'}catch(e){}
+const bgm=window.bgm=new Audio();bgm.loop=true;bgm.preload='auto';
+const TR=['music_winter.mp3','music_year.mp3'],blobs={};
+TR.forEach(f=>fetch(f).then(r=>r.ok?r.blob():null).then(b=>{if(b)blobs[f]=URL.createObjectURL(b)}).catch(()=>{}));
+function music(){const f=TR[season=='winter'?0:1];if(bgm.dataset.t!=f){bgm.dataset.t=f;bgm.src=blobs[f]||f}if(on&&!document.hidden)bgm.play().catch(()=>{});else bgm.pause()}
+const label=()=>on?'♫ Music on':'♫ Music off';
+const mute=el('button',{id:'mute','aria-pressed':String(on),onclick:()=>{on=!on;store.set('sound',on?'on':'off');mute.textContent=label();mute.setAttribute('aria-pressed',String(on));music()}},label());
+addEventListener('click',e=>{if(!e.target.closest('#mute'))music()},true);
+addEventListener('season',music);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(bgm.dataset.t)music()});
+document.body.append(mute);
 
 function spray(x,y,n){for(let i=0;i<n;i++){const s=sprite(SITE.deco[i%SITE.deco.length],3);s.className='burst';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--x',(R(260)-130)+'px');s.style.setProperty('--y',(R(260)-160)+'px');document.body.append(s);setTimeout(()=>s.remove(),1200)}}
 function pop(x,y,t){const w=el('div',{class:'word'},t);w.style.left=Math.max(60,Math.min(innerWidth-60,x))+'px';w.style.top=y+'px';document.body.append(w);setTimeout(()=>w.remove(),900)}

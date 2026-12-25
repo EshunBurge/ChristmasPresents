@@ -5,7 +5,7 @@ const SITE={
  "icon": "⭐",
  "scene": "city",
  "cover": "photos/008.jpg",
- "letter": "Merry Christmas, Dad! Welcome to your own city arcade. Beat the games, win photos, and see if you can top your high score.",
+ "letter": "Dear Dad,\n\nI hope you have the most wonderful Christmas. Thank you so much for everything you do for me. You work hard, you show up, and you're there when I need you, and that means more to me than I probably say. I'm really lucky to have you as my dad.\n\nI love you, always.",
  "sign": "Love, Eshun",
  "colors": {
   "bg": "#1b2a6b",

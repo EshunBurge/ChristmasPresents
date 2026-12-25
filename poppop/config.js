@@ -6,8 +6,8 @@ const SITE={
  "scene": "sky",
  "cover": "photos/001.jpg",
  "big": true,
- "letter": "Merry Christmas, Pop Pop! I made you a sunny spot to visit. Tap the buttons along the bottom to play and look at pictures.",
- "sign": "With all my love, Eshun ❤️",
+ "letter": "Dear Pop Pop,\n\nI hope you have the most wonderful Christmas. I'm so thankful for you and for all the time we get to spend together. The memories we share mean so much to me, and I'll always hold them close. I hope today brings you as much warmth and happiness as you bring to our family.\n\nI love you, always.",
+ "sign": "Love, Eshun ❤️",
  "colors": {
   "bg": "#2b7a99",
   "bg2": "#bfe6ee",

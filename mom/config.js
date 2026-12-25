@@ -5,7 +5,7 @@ const SITE={
  "icon": "🌸",
  "scene": "blossom",
  "cover": "photos/048.jpg",
- "letter": "Merry Christmas, Mom! I grew you a little garden that never freezes. Water the flowers, solve the puzzles, and come back whenever you want to see us.",
+ "letter": "Dear Mom,\n\nI hope you have the most wonderful Christmas. Thank you so much for everything you do for me, from the big things to all the little ones that don't always get noticed. I notice them, and I'm so grateful. You make home feel like home, and I'm really lucky to be your daughter.\n\nI love you, always.",
  "sign": "Love, Eshun 💗",
  "colors": {
   "bg": "#d6456f",

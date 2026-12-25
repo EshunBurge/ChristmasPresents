@@ -5,8 +5,8 @@ const SITE={
  "icon": "🦆",
  "scene": "pond",
  "cover": "photos/039.jpg",
- "letter": "Merry Christmas, Evy! Welcome to our duck pond. Scratch off the snow, decorate our pictures, and use the photobooth when we're together.",
- "sign": "Love, your sister Eshun 🎀",
+ "letter": "Dear Evy,\n\nI hope you have the most wonderful Christmas. You are the best little sister I could ever ask for. Thank you for the laughs, the memories, and for being someone I can always count on to make life more fun. No matter how old we get, I'll always be here for you.\n\nI love you, always.",
+ "sign": "Love, Eshun 🎀",
  "colors": {
   "bg": "#8a45d8",
   "bg2": "#fdfaf3",

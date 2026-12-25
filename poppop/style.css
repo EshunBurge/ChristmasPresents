@@ -77,3 +77,4 @@ canvas.pix{image-rendering:pixelated}
 @keyframes word{from{scale:.3}40%{scale:1.15}to{opacity:0;margin-top:-60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 button,h1,.msg,#gift{font-variant-ligatures:none;font-feature-settings:"liga" 0}
+.win p{white-space:pre-line}
